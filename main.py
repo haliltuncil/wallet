@@ -1,6 +1,7 @@
+from decimal import Decimal, InvalidOperation
 print("Wallet App")
 assets = {}
-balance = 0
+balance = Decimal("0")
 
 def show_balance(balance):
     print()
@@ -11,13 +12,13 @@ def add_money(balance):
     print()
     print("--Add Money--")
     try:
-        add_money_amount = float(input("Enter amount to add: "))
+        add_money_amount = Decimal(input("Enter amount to add: "))
         if add_money_amount <= 0:
             print("Amount must be greater than 0.")
         else:
             balance += add_money_amount
             print(f"Your new balance is {balance:.2f}$")
-    except ValueError:
+    except InvalidOperation:
         print("Please enter a number.")
     return balance
 
@@ -25,7 +26,7 @@ def withdraw_money(balance):
     print()
     print("--Withdraw Money--")
     try:
-        withdraw_money_amount = float(input("Enter amount to withdraw: "))
+        withdraw_money_amount = Decimal(input("Enter amount to withdraw: "))
         if withdraw_money_amount <= 0:
             print("Amount must be greater than 0.")
         elif withdraw_money_amount > balance:
@@ -33,7 +34,7 @@ def withdraw_money(balance):
         else:
             balance -= withdraw_money_amount
             print(f"Your new balance is {balance:.2f}$")
-    except ValueError:
+    except InvalidOperation:
         print("Please enter a number.")
     return balance
 
@@ -54,24 +55,24 @@ def show_menu():
 
 def add_assets(assets):
     print("--Add Assets--")
-    assets_name = input("Enter assets name: ").strip().upper()
+    assets_name = input("Enter assets name: ").strip()
     if not assets_name:
         print("Asset name cannot be empty.")
         return assets
     try:
-        assets_amount = float(input("Enter the assets amount: "))
+        assets_amount = Decimal(input("Enter the assets amount: "))
         if assets_amount <= 0:
             print("Amount must be greater than 0.")
             return assets
-    except ValueError:
+    except InvalidOperation:
         print("Please enter a valid number for amount.")
         return assets
     try:
-        assets_buy_price = float(input("Enter the buy price: "))
+        assets_buy_price = Decimal(input("Enter the buy price: "))
         if assets_buy_price <= 0:
             print("Buy price must be greater than 0.")
             return assets
-    except ValueError:
+    except InvalidOperation:
         print("Please enter a valid number for buy price.")
         return assets
 
