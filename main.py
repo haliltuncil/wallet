@@ -50,12 +50,14 @@ def show_menu():
     print()
     print("5-)List Assets")
     print()
-    print("6-)Exit")
+    print("6-)Sell Asset")
     print()
-
+    print("7-)Exit")
+    print()
+    
 def add_assets(assets):
     print("--Add Assets--")
-    assets_name = input("Enter assets name: ").strip()
+    assets_name = input("Enter assets name: ").strip().upper()
     if not assets_name:
         print("Asset name cannot be empty.")
         return assets
@@ -92,6 +94,24 @@ def list_assets(assets):
             for name, info in assets.items():
                 print(f"{name}: {info["amount"]} units, average buy price: {info["buy price"]:.2f}$")
 
+def sell_asset(assets):
+    asset_name = input("Which asset would you like to sell? ").strip().upper()
+    if asset_name in assets:
+        try:
+            asset_selling_amount = Decimal(input("How many would you like to sell? "))
+            if asset_selling_amount <= 0:
+                print("Please enter a positive amount.")
+            elif asset_selling_amount > assets[asset_name]["amount"]:
+                print("You do not have enough units.")
+            else:
+                assets[asset_name]["amount"] -= asset_selling_amount
+                print(f"You sold {asset_selling_amount} {asset_name}")
+                if assets[asset_name]["amount"] == 0:
+                    del assets[asset_name]
+        except InvalidOperation:
+            print("Please enter a valid number.")          
+    else:
+        print("You do not have this asset.")                
 
 while True:
     show_menu()
@@ -106,7 +126,9 @@ while True:
         assets = add_assets(assets)
     elif choice == "5":
         list_assets(assets)
-    elif choice == "6":
+    elif choice =="6":
+        sell_asset(assets)
+    elif choice == "7":
         print()
         print("--Exit--")
         break
