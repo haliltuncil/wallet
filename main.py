@@ -86,13 +86,13 @@ def add_assets(assets):
     return assets
 
 def list_assets(assets):
-        if not assets:
-            print("No assets yet.")
-            return
-        else:
-            print("--Your Assets--")
-            for name, info in assets.items():
-                print(f"{name}: {info["amount"]} units, average buy price: {info["buy price"]:.2f}$")
+    if not assets:
+        print("No assets yet.")
+        return
+    else:
+        print("--Your Assets--")
+        for name, info in assets.items():
+            print(f"{name}: {info["amount"]} units, average buy price: {info["buy price"]:.2f}$")
 
 def sell_asset(assets):
     asset_name = input("Which asset would you like to sell? ").strip().upper()
