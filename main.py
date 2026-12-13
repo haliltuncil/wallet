@@ -3,6 +3,18 @@ print("Wallet App")
 assets = {}
 balance = Decimal("0")
 
+def read_positive_decimal(prompt):
+    text = input(prompt)
+    try:
+        value = Decimal(text)
+        if not value.is_finite():
+            return None
+    except InvalidOperation:
+        return None
+    if value <= 0:
+        return None
+    return value
+
 def show_balance(balance):
     print()
     print("--Show Balance--")
@@ -11,15 +23,12 @@ def show_balance(balance):
 def add_money(balance):
     print()
     print("--Add Money--")
-    try:
-        add_money_amount = Decimal(input("Enter amount to add: "))
-        if add_money_amount <= 0:
-            print("Amount must be greater than 0.")
-        else:
-            balance += add_money_amount
-            print(f"Your new balance is {balance:.2f}$")
-    except InvalidOperation:
-        print("Please enter a number.")
+    add_money_amount = read_positive_decimal("Enter amount to add: ")
+    if add_money_amount is None:
+        print("Please enter a positive number.")
+        return balance
+    balance += add_money_amount
+    print(f"Your new balance is {balance:.2f}$")
     return balance
 
 def withdraw_money(balance):
@@ -54,7 +63,7 @@ def show_menu():
     print()
     print("7-)Exit")
     print()
-    
+
 def add_assets(assets):
     print("--Add Assets--")
     assets_name = input("Enter assets name: ").strip().upper()
@@ -115,7 +124,7 @@ def sell_asset(assets):
 
 while True:
     show_menu()
-    choice = input("Your Choice: ")
+    choice = input("Your Choice: ").strip()
     if choice == "1":
        show_balance(balance)
     elif choice == "2":
