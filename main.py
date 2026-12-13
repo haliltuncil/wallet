@@ -34,19 +34,17 @@ def add_money(balance):
 def withdraw_money(balance):
     print()
     print("--Withdraw Money--")
-    try:
-        withdraw_money_amount = Decimal(input("Enter amount to withdraw: "))
-        if withdraw_money_amount <= 0:
-            print("Amount must be greater than 0.")
-        elif withdraw_money_amount > balance:
-            print("Insufficient balance.")
-        else:
-            balance -= withdraw_money_amount
-            print(f"Your new balance is {balance:.2f}$")
-    except InvalidOperation:
-        print("Please enter a number.")
+    withdraw_money_amount = read_positive_decimal("Enter amount to withdraw: ")
+    if withdraw_money_amount is None:
+        print("Please enter a positive number.")
+        return balance
+    if withdraw_money_amount > balance:
+        print("Insufficient balance.")
+        return balance
+    balance -= withdraw_money_amount
+    print(f"Your new balance is {balance:.2f}$")
     return balance
-
+    
 def show_menu():
     print()
     print("1-)Show Balance")
@@ -70,23 +68,16 @@ def add_assets(assets):
     if not assets_name:
         print("Asset name cannot be empty.")
         return assets
-    try:
-        assets_amount = Decimal(input("Enter the assets amount: "))
-        if assets_amount <= 0:
-            print("Amount must be greater than 0.")
-            return assets
-    except InvalidOperation:
-        print("Please enter a valid number for amount.")
+    assets_amount = read_positive_decimal("Enter the assets amount: ")
+    if assets_amount is None:
+        print("Please enter a positive number.")
         return assets
-    try:
-        assets_buy_price = Decimal(input("Enter the buy price: "))
-        if assets_buy_price <= 0:
-            print("Buy price must be greater than 0.")
-            return assets
-    except InvalidOperation:
-        print("Please enter a valid number for buy price.")
+    
+    assets_buy_price = read_positive_decimal("Enter the buy price: ")
+    if assets_buy_price is None:
+        print("Please enter a positive number.")
         return assets
-
+    
     if assets_name in assets:
         assets[assets_name]["buy price"] = ((assets[assets_name]["buy price"] * assets[assets_name]["amount"]) + (assets_buy_price * assets_amount)) / (assets[assets_name]["amount"] + assets_amount)
         assets[assets_name]["amount"] += assets_amount
@@ -106,21 +97,20 @@ def list_assets(assets):
 def sell_asset(assets):
     asset_name = input("Which asset would you like to sell? ").strip().upper()
     if asset_name in assets:
-        try:
-            asset_selling_amount = Decimal(input("How many would you like to sell? "))
-            if asset_selling_amount <= 0:
-                print("Please enter a positive amount.")
-            elif asset_selling_amount > assets[asset_name]["amount"]:
-                print("You do not have enough units.")
-            else:
-                assets[asset_name]["amount"] -= asset_selling_amount
-                print(f"You sold {asset_selling_amount} {asset_name}")
-                if assets[asset_name]["amount"] == 0:
-                    del assets[asset_name]
-        except InvalidOperation:
-            print("Please enter a valid number.")          
+        asset_selling_amount = read_positive_decimal("How many would you like to sell? ")
     else:
-        print("You do not have this asset.")                
+        print("You do not have this asset.")
+        return
+    if asset_selling_amount is None:
+        print("Please enter a positive amount.")
+        return
+    if asset_selling_amount > assets[asset_name]["amount"]:
+        print("You do not have enough units.")
+        return
+    assets[asset_name]["amount"] -= asset_selling_amount
+    print(f"You sold {asset_selling_amount} {asset_name}")
+    if assets[asset_name]["amount"] == 0:
+        del assets[asset_name]
 
 while True:
     show_menu()
@@ -135,7 +125,7 @@ while True:
         assets = add_assets(assets)
     elif choice == "5":
         list_assets(assets)
-    elif choice =="6":
+    elif choice == "6":
         sell_asset(assets)
     elif choice == "7":
         print()
