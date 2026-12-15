@@ -1,8 +1,23 @@
+import json
 from decimal import Decimal, InvalidOperation
 print("Wallet App")
 assets = {}
 balance = Decimal("0")
 
+DATA_FILE = "data.json"
+
+def save_data(balance, assets):
+    assets_to_save = {}
+    for name, info in assets.items():
+        assets_to_save[name] = {
+            "amount" : str(info["amount"]),
+            "buy price" : str(info["buy price"])
+        }
+    data = {"balance" : str(balance), "assets" : assets_to_save}
+
+    with open(DATA_FILE, "w", encoding="utf-8") as dosya:
+        json.dump(data, dosya, ensure_ascii=False, indent=2)
+    
 def read_positive_decimal(prompt):
     text = input(prompt)
     try:
@@ -133,3 +148,5 @@ while True:
         break
     else:
         print("Invalid choice. Please try again.")
+
+save_data(balance, assets)
